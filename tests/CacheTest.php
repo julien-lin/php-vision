@@ -628,7 +628,6 @@ class CacheTest extends TestCase
             // Note: En production, cela se fait automatiquement via register_shutdown_function
             $reflection = new \ReflectionClass($asyncWriter);
             $method = $reflection->getMethod('processQueue');
-            $method->setAccessible(true);
             $method->invoke($asyncWriter);
             
             // Vérifier que le fichier a été écrit
@@ -693,7 +692,6 @@ class CacheTest extends TestCase
             // Traiter la queue manuellement
             $reflection = new \ReflectionClass($asyncWriter);
             $method = $reflection->getMethod('processQueue');
-            $method->setAccessible(true);
             $method->invoke($asyncWriter);
             
             // Vérifier que le cache a été écrit

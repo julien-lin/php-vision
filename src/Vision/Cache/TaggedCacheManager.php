@@ -269,7 +269,6 @@ class TaggedCacheManager extends CacheManager
         // Utiliser la réflexion pour accéder à la méthode privée du parent
         $reflection = new \ReflectionClass(CacheManager::class);
         $method = $reflection->getMethod('generateCacheKey');
-        $method->setAccessible(true);
         return $method->invoke($this, $templatePath, $type);
     }
 
@@ -282,7 +281,6 @@ class TaggedCacheManager extends CacheManager
     {
         $reflection = new \ReflectionClass(CacheManager::class);
         $property = $reflection->getProperty('cacheDir');
-        $property->setAccessible(true);
         return $property->getValue($this);
     }
 }

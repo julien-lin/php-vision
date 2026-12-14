@@ -33,7 +33,6 @@ class VariableResolver
                         $reflection = $cached['reflection'];
                         $property = $reflection->getProperty($part);
                         if (!$property->isPublic() && PHP_VERSION_ID < 80100) {
-                            $property->setAccessible(true);
                         }
                         $value = $property->getValue($value);
                     }
@@ -64,7 +63,6 @@ class VariableResolver
                             $value = $property->getValue($value);
                         } else {
                             if (PHP_VERSION_ID < 80100) {
-                                $property->setAccessible(true);
                             }
                             $value = $property->getValue($value);
                         }
@@ -145,7 +143,6 @@ class VariableResolver
                             $value = $property->getValue($value);
                         } else {
                             if (PHP_VERSION_ID < 80100) {
-                                $property->setAccessible(true);
                             }
                             $value = $property->getValue($value);
                         }
